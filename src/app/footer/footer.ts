@@ -8,9 +8,8 @@ import { Component } from '@angular/core';
     <footer class="footer">
       <div class="footer-container">
         <div class="footer-social">
-          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://linkedin.com/in/gaud-badal-381699290" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://github.com/vishnu0004" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         </div>
         
         <p class="copyright">

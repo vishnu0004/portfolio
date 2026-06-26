@@ -19,14 +19,6 @@ import { CommonModule } from '@angular/common';
               <span class="tech-tag" *ngFor="let tech of project.tech">{{ tech }}</span>
             </div>
             
-            <div class="project-links">
-              <a [href]="project.github" target="_blank" class="btn-icon">
-                <i class="fa-brands fa-github"></i> Source Code
-              </a>
-              <a [href]="project.demo" target="_blank" class="btn-icon btn-demo">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-              </a>
-            </div>
           </div>
         </div>
       </div>

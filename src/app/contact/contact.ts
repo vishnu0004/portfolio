@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import emailjs from '@emailjs/browser';
 
 @Component({
   selector: 'app-contact',
@@ -18,7 +19,7 @@ import { Component } from '@angular/core';
               <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
               <div>
                 <h4>Email</h4>
-                <a href="mailto:badal.123@example.com">badal.123&#64;example.com</a>
+                <a href="mailto:vishnugaud315&#64;gmail.com">vishnugaud315&#64;gmail.com</a>
               </div>
             </div>
             
@@ -26,33 +27,33 @@ import { Component } from '@angular/core';
               <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
               <div>
                 <h4>Phone</h4>
-                <a href="tel:+1234567890">+1 234 567 890</a>
+                <a href="tel:+916352191909">+91 6352191909</a>
               </div>
             </div>
           </div>
           
           <div class="social-links">
-            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/in/gaud-badal-381699290" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/vishnu0004" target="_blank" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           </div>
         </div>
         
-        <form class="contact-form glass" (submit)="onSubmit($event)">
+        <form class="contact-form glass" #contactForm (submit)="onSubmit($event, contactForm)">
           <h3>Send a Message</h3>
           
           <div class="form-group">
             <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="John Doe" required>
+            <input type="text" name="name" id="name" placeholder="John Doe" required>
           </div>
           
           <div class="form-group">
             <label for="email">Your Email</label>
-            <input type="email" id="email" placeholder="john@example.com" required>
+            <input type="email" name="email" id="email" placeholder="john@example.com" required>
           </div>
           
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" rows="5" placeholder="Let's build something amazing together..." required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Let's build something amazing together..." required></textarea>
           </div>
           
           <button type="submit" class="btn btn-primary submit-btn">
@@ -202,10 +203,22 @@ import { Component } from '@angular/core';
   `
 })
 export class Contact {
-  onSubmit(event: Event) {
+  onSubmit(event: SubmitEvent, form: HTMLFormElement) {
     event.preventDefault();
-    // Demo functionality
-    alert('Thank you for your message! This is a demo template so the backend is not connected yet.');
-    (event.target as HTMLFormElement).reset();
+    emailjs.sendForm(
+      'service_w3pfv2r',
+      'template_vpp026r',
+      form,
+      { publicKey: 'Z09wSjbPH0PBs2jUr' }
+    )
+    .then(() => {
+      alert('Message Sent Successfully!');
+      form.reset();
+    })
+    .catch((error) => {
+      console.log(error);
+      alert('Failed to send message');
+    });
+
   }
 }
